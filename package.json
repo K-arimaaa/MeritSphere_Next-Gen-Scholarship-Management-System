@@ -1,0 +1,22 @@
+{
+  "name": "meritsphere-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MeritSphere - Scholarship Discovery and Application Support System",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "setup:db": "npm --prefix server run prisma:setup",
+    "seed:db": "npm --prefix server run prisma:seed",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"cyan,magenta\" \"npm run dev:server\" \"npm run dev:client\"",
+    "build:client": "npm --prefix client run build",
+    "build:server": "npm --prefix server run build",
+    "build": "npm run build:server && npm run build:client",
+    "package": "powershell -ExecutionPolicy Bypass -Command \"$d = '..\\MeritSphere_Submission.zip'; if (Test-Path $d) { Remove-Item $d -Force }; $t = Join-Path $env:TEMP 'MeritSphere_Export'; if (Test-Path $t) { Remove-Item $t -Recurse -Force }; robocopy . (Join-Path $t 'MeritSphere') /E /XD node_modules .git dist uploads /XF *.log *.tmp | Out-Null; Compress-Archive -Path (Join-Path $t 'MeritSphere') -DestinationPath $d -CompressionLevel Optimal; Remove-Item $t -Recurse -Force; Write-Host 'Packaged clean submission to ..\\MeritSphere_Submission.zip'\"",
+    "test": "npm --prefix server test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
